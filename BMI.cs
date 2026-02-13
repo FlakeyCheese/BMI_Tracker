@@ -6,15 +6,21 @@ using System.Threading.Tasks;
 
 namespace BMI_Tracker
 {
-    internal class BMI
+    public class BMI//class has to be public for XML serialization to work
     {
-        decimal weight;
-        decimal height;
-        public decimal bmi;
-        DateTime recordDate;
+      public decimal weight;
+      public  decimal height;
+      public decimal bmi;
+      public  DateTime recordDate;
         
-
-        public BMI(decimal weight, decimal height, DateTime recordDate)
+        public BMI()//parameterless constructor is required for XML serialization to work
+        {
+            weight = 0;
+            height = 0;
+            bmi = 0;
+            recordDate = DateTime.Now;
+        }
+        public BMI(decimal weight, decimal height, DateTime recordDate)//constructor to initialize the properties
         {
             this.weight = weight;
             this.height = height;
@@ -22,7 +28,7 @@ namespace BMI_Tracker
             
             try
             {
-                this.bmi = weight / (height * height);
+                this.bmi = weight / (height * height);//BMI formula: weight (kg) / (height (m) * height (m))
             }
             catch (Exception ex)
             { 

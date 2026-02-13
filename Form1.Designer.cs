@@ -46,18 +46,19 @@
             numHeight.DecimalPlaces = 2;
             numHeight.Font = new Font("Segoe UI", 15.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             numHeight.Increment = new decimal(new int[] { 1, 0, 0, 131072 });
-            numHeight.Location = new Point(201, 57);
+            numHeight.Location = new Point(321, 79);
+            numHeight.Margin = new Padding(3, 4, 3, 4);
             numHeight.Name = "numHeight";
-            numHeight.Size = new Size(120, 35);
+            numHeight.Size = new Size(137, 42);
             numHeight.TabIndex = 0;
             // 
             // label1
             // 
             label1.AutoSize = true;
             label1.Font = new Font("Segoe UI", 15.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label1.Location = new Point(27, 59);
+            label1.Location = new Point(31, 79);
             label1.Name = "label1";
-            label1.Size = new Size(168, 30);
+            label1.Size = new Size(214, 37);
             label1.TabIndex = 1;
             label1.Text = "Height in Meters";
             // 
@@ -65,9 +66,9 @@
             // 
             label2.AutoSize = true;
             label2.Font = new Font("Segoe UI", 15.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label2.Location = new Point(58, 116);
+            label2.Location = new Point(66, 155);
             label2.Name = "label2";
-            label2.Size = new Size(132, 30);
+            label2.Size = new Size(170, 37);
             label2.TabIndex = 1;
             label2.Text = "Weight in Kg";
             // 
@@ -76,17 +77,19 @@
             numWeight.DecimalPlaces = 2;
             numWeight.Font = new Font("Segoe UI", 15.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             numWeight.Increment = new decimal(new int[] { 1, 0, 0, 131072 });
-            numWeight.Location = new Point(201, 116);
+            numWeight.Location = new Point(321, 155);
+            numWeight.Margin = new Padding(3, 4, 3, 4);
             numWeight.Name = "numWeight";
-            numWeight.Size = new Size(120, 35);
+            numWeight.Size = new Size(137, 42);
             numWeight.TabIndex = 0;
             // 
             // datePicker
             // 
             datePicker.Font = new Font("Segoe UI", 15.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            datePicker.Location = new Point(201, 181);
+            datePicker.Location = new Point(321, 243);
+            datePicker.Margin = new Padding(3, 4, 3, 4);
             datePicker.Name = "datePicker";
-            datePicker.Size = new Size(200, 35);
+            datePicker.Size = new Size(285, 42);
             datePicker.TabIndex = 2;
             datePicker.Value = new DateTime(2026, 2, 13, 15, 50, 19, 0);
             // 
@@ -94,18 +97,19 @@
             // 
             label3.AutoSize = true;
             label3.Font = new Font("Segoe UI", 15.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label3.Location = new Point(27, 186);
+            label3.Location = new Point(31, 248);
             label3.Name = "label3";
-            label3.Size = new Size(163, 30);
+            label3.Size = new Size(208, 37);
             label3.TabIndex = 1;
             label3.Text = "Date of Reading";
             // 
             // btnCalc
             // 
             btnCalc.Font = new Font("Segoe UI", 15.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            btnCalc.Location = new Point(201, 249);
+            btnCalc.Location = new Point(321, 337);
+            btnCalc.Margin = new Padding(3, 4, 3, 4);
             btnCalc.Name = "btnCalc";
-            btnCalc.Size = new Size(123, 39);
+            btnCalc.Size = new Size(141, 52);
             btnCalc.TabIndex = 3;
             btnCalc.Text = "Calculate";
             btnCalc.UseVisualStyleBackColor = true;
@@ -115,9 +119,9 @@
             // 
             label4.AutoSize = true;
             label4.Font = new Font("Segoe UI", 15.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label4.Location = new Point(27, 336);
+            label4.Location = new Point(31, 448);
             label4.Name = "label4";
-            label4.Size = new Size(124, 30);
+            label4.Size = new Size(157, 37);
             label4.TabIndex = 1;
             label4.Text = "Today's BMI";
             // 
@@ -125,17 +129,17 @@
             // 
             lblBMI.AutoSize = true;
             lblBMI.Font = new Font("Segoe UI", 15.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblBMI.Location = new Point(201, 336);
+            lblBMI.Location = new Point(321, 448);
             lblBMI.Name = "lblBMI";
-            lblBMI.Size = new Size(24, 30);
+            lblBMI.Size = new Size(32, 37);
             lblBMI.TabIndex = 1;
             lblBMI.Text = "0";
             // 
             // Form1
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
+            ClientSize = new Size(914, 600);
             Controls.Add(btnCalc);
             Controls.Add(datePicker);
             Controls.Add(label4);
@@ -145,6 +149,7 @@
             Controls.Add(label1);
             Controls.Add(numWeight);
             Controls.Add(numHeight);
+            Margin = new Padding(3, 4, 3, 4);
             Name = "Form1";
             Text = "Form1";
             ((System.ComponentModel.ISupportInitialize)numHeight).EndInit();
