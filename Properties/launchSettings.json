@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "BMI_Tracker": {
+      "commandName": "Project",
+      "workingDirectory": "C:\\Users\\black\\source\\repos\\BMI_Tracker\\bin\\Debug\\net8.0-windows"
+    }
+  }
+}

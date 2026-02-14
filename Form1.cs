@@ -1,4 +1,7 @@
+using System.Reflection.Metadata.Ecma335;
+using System.Windows.Forms.DataVisualization.Charting;
 using System.Xml.Serialization;
+using System.Data.SqlClient;
 
 namespace BMI_Tracker
 {
@@ -8,15 +11,19 @@ namespace BMI_Tracker
 
         public Form1()
         {
-            InitializeComponent();            
+            InitializeComponent();
             datePicker.Value = DateTime.Today;// Set the date picker to the current date when the form initializes
             LoadBMIData();// Load existing BMI data from file when the form initializes
+
+
+
+
         }
 
         private void btnCalc_Click(object sender, EventArgs e)
         {
             BMI temp = new BMI(numWeight.Value, numHeight.Value, datePicker.Value);// Create a new BMI object using the values from the numeric up-down controls and the date picker
-            bmis.Add(temp);
+            bmis.Add(temp);///saving blank records with no calculated BMI
             lblBMI.Text = temp.bmi.ToString();// Update the BMI label to display the calculated BMI value
             try
             {
@@ -30,19 +37,44 @@ namespace BMI_Tracker
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
 
-        }      
-        
+        }
+
         private void LoadBMIData()// Method to load BMI data from file when the form initializes
         {
             try
             {
-                bmis=  FileHelper.LoadFromFile();// Load the list of BMI objects from an XML file using the FileHelper class
+                bmis = FileHelper.LoadFromFile();// Load the list of BMI objects from an XML file using the FileHelper class
 
             }
             catch (Exception ex)
             {
                 MessageBox.Show($"Error loading data: {ex.Message}", "Error",
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void Form1_Load(object sender, EventArgs e)
+        {
+            Chart chart = new Chart();
+            chart.Location = new Point(700, 150); // Set the location of the chart on the form
+            chart.Size = new Size(500, 300); // Set the size of the chart
+            ChartArea chartArea = new ChartArea();
+            chart.ChartAreas.Add(chartArea);// Add a chart area to the chart
+            chartArea.AxisX.Title = "Date";// Set the title for the X-axis
+            chartArea.AxisY.Title = "BMI";// Set the title for the Y-axis
+            Series series = new Series
+            {
+                Name = "BMI",
+                Color = Color.Red,
+                ChartType = SeriesChartType.Line
+            };
+            chart.Show();
+            chart.Series.Add(series);// Add a series to the chart for plotting BMI values
+            this.Controls.Add(chart);// Add the chart to the form's controls
+             //Plot BMI values on the chart
+           foreach (var bmi in bmis)
+            {
+                series.Points.AddXY(bmi.recordDate, bmi.bmi);
             }
         }
     }
