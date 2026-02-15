@@ -14,7 +14,11 @@ namespace BMI_Tracker
             InitializeComponent();
             datePicker.Value = DateTime.Today;// Set the date picker to the current date when the form initializes
             LoadBMIData();// Load existing BMI data from file when the form initializes
-
+            try// Try to set the height numeric up-down control to the height value of the first BMI record in the list
+            {
+                numHeight.Value = bmis[0].height;// Set the height numeric up-down control to the height value of the first BMI record in the list
+            }
+            catch { numHeight.Value = 1.75M; }// If there are no BMI records in the list, set the height numeric up-down control to a default value of 1.75 meters
 
 
 
@@ -65,16 +69,33 @@ namespace BMI_Tracker
             Series series = new Series
             {
                 Name = "BMI",
+                Color = Color.Blue,
+                ChartType = SeriesChartType.Line
+            };
+            Series series2 = new Series
+            {
+                Name = "min",
+                Color = Color.Green,
+                ChartType = SeriesChartType.Line
+            };
+            Series series3 = new Series
+            {
+                Name = "max",
                 Color = Color.Red,
                 ChartType = SeriesChartType.Line
             };
+
             chart.Show();
             chart.Series.Add(series);// Add a series to the chart for plotting BMI values
+            chart.Series.Add(series2);// Add a series to the chart for plotting minimum BMI values
+            chart.Series.Add(series3);// Add a series to the chart for plotting maximum BMI values
             this.Controls.Add(chart);// Add the chart to the form's controls
              //Plot BMI values on the chart
            foreach (var bmi in bmis)
             {
                 series.Points.AddXY(bmi.recordDate, bmi.bmi);
+                series2.Points.AddXY(bmi.recordDate, 18.5);// Add points to the minimum BMI series
+                series3.Points.AddXY(bmi.recordDate, 24.9);// Add points to the maximum BMI series
             }
         }
     }
